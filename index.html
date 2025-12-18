@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inhwan Jeong | ANR Lab</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* [Design Concept]
+           Style: Modern Top-Navigation Portfolio
+           Theme: Clean White & Academic Blue
+        */
+        :root {
+            --primary-color: #0e4a8e; /* Hanyang Blue */
+            --text-main: #222;
+            --text-sub: #666;
+            --bg-color: #ffffff;
+            --bg-section: #f8f9fa;
+            --max-width: 900px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-main);
+            line-height: 1.6;
+            background-color: var(--bg-color);
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- 1. Top Navigation Bar (상단 메뉴) --- */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #eee;
+            z-index: 1000;
+            padding: 0 20px;
+        }
+
+        .nav-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-sub);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- 2. Hero Section (프로필 영역) --- */
+        .hero {
+            text-align: center;
+            padding: 80px 20px 60px;
+            background-color: var(--bg-section);
+            margin-bottom: 60px;
+        }
+
+        .hero-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        .profile-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-sub);
+            margin-bottom: 30px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .btn-primary:hover { background-color: #0b3d75; border-color: #0b3d75; }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-color);
+        }
+        .btn-outline:hover { background-color: rgba(14, 74, 142, 0.1); }
+
+        /* --- 3. Main Content (내용 영역) --- */
+        .content-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px 80px;
+        }
+
+        section { margin-bottom: 70px; }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+            color: var(--text-main);
+        }
+
+        /* Biography Text */
+        .bio-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #444;
+        }
+
+        /* Resume List Items */
+        .resume-item {
+            display: flex;
+            margin-bottom: 30px;
+        }
+
+        .resume-left {
+            width: 140px;
+            flex-shrink: 0;
+            font-weight: 600;
+            color: var(--text-sub);
+            padding-top: 2px;
+        }
+
+        .resume-right {
+            flex: 1;
+        }
+
+        .item-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 5px;
+        }
+
+        .item-sub {
+            font-size: 1rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .item-desc {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .item-desc ul { list-style: disc; margin-left: 20px; }
+
+        /* Social Icons (Footer) */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid #eee;
+            margin-top: 50px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .social-links a {
+            font-size: 1.5rem;
+            margin: 0 10px;
+            color: #888;
+        }
+        .social-links a:hover { color: var(--primary-color); }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .resume-item { flex-direction: column; }
+            .resume-left { margin-bottom: 5px; color: var(--primary-color); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">Inhwan Jeong</a>
+            <nav class="nav-links">
+                <a href="#about">About</a>
+                <a href="#education">Education</a>
+                <a href="#research">Research</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero" id="about">
+        <div class="hero-container">
+            <img src="profile.jpg" alt="Inhwan Jeong" class="profile-img" onerror="this.src='https://via.placeholder.com/160'">
+            
+            <h1>Inhwan Jeong</h1>
+            <p>M.S. Student at ANR Laboratory, Hanyang University<br>Semiconductor Process & Micro-LED Researcher</p>
+            
+            <div class="btn-group">
+                <a href="http://anrlab.hanyang.ac.kr/" target="_blank" class="btn btn-primary">
+                    <i class="fas fa-flask"></i> Lab Website
+                </a>
+                <a href="cv.pdf" target="_blank" class="btn btn-outline">
+                    <i class="fas fa-file-pdf"></i> Download CV
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-container">
+
+        <section>
+            <h2 class="section-title">Biography</h2>
+            <p class="bio-text">
+                Highly motivated engineering undergraduate with a strong academic background in <strong>Nano-Optoelectronics (GPA 4.16/4.50)</strong>. 
+                Currently pursuing a <strong>Master's degree</strong> at ANR Lab, focusing on hands-on research in <strong>Micro-LED fabrication</strong> and yield optimization strategies. 
+                Passionate about next-generation semiconductor processes.
+            </p>
+        </section>
+
+        <section id="education">
+            <h2 class="section-title">Education</h2>
+
+            <div class="resume-item">
+                <div class="resume-left">2027 (Exp)</div>
+                <div class="resume-right">
+                    <div class="item-title">Hanyang University</div>
+                    <div class="item-sub">M.S. in Nano-Optoelectronics</div>
+                    <div class="item-desc">Advanced Nanoelectronics Research Laboratory (ANR Lab)</div>
+                </div>
+            </div>
+
+            <div class="resume-item">
+                <div class="resume-left">~ 2027</div>
+                <div class="resume-right">
+                    <div class="item-title">Hanyang University</div>
+                    <div class="item-sub">B.S. in Nano-Optoelectronics</div>
+                    <div class="item-desc">GPA: 4.16 / 4.50</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="research">
+            <h2 class="section-title">Research Experience</h2>
+            
+            <div class="resume-item">
+                <div class="resume-left">Mar 2024 - <br>Jul 2024</div>
+                <div class="resume-right">
+                    <div class="item-title">Undergraduate Researcher</div>
+                    <div class="item-sub">ANR Lab, Hanyang University</div>
+                    <div class="item-desc">
+                        <ul>
+                            <li><strong>Micro-LED Fabrication:</strong> Conducted fabrication processes and analyzed electrical characteristics.</li>
+                            <li><strong>Yield Optimization:</strong> Identified key process variables to improve device yield.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Awards & Honors</h2>
+            <div class="resume-item">
+                <div class="resume-left">Nov 2022</div>
+                <div class="resume-right">
+                    <div class="item-title">Excellence Award</div>
+                    <div class="item-sub">Campus Patent Universiade</div>
+                    <div class="item-desc">
+                        Topic: Neuromorphic Technology Applications for Memory Products (Sponsor: SK Hynix)
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <div class="social-links">
+            <a href="mailto:ih0208@hanyang.ac.kr"><i class="fas fa-envelope"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+        <p style="margin-top: 15px;">&copy; 2024 Inhwan Jeong. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
